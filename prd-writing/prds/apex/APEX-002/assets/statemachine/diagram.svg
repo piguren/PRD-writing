@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 880">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 4 L0 8 z"/>
+    </marker>
+  </defs>
+
+  <!-- canvas -->
+  <rect x="0" y="0" width="1960" height="880" fill="#FDF0E0"/>
+
+  <!-- title band -->
+  <rect x="0" y="0" width="1960" height="120" fill="#375DFE"/>
+  <text x="60" y="58" font-size="50" font-weight="700" fill="#FDF0E0">成员管理工作流 · 状态机</text>
+  <text x="62" y="98" font-size="28" font-weight="700" fill="#FDF0E0">Job Member Pipeline · State Machine</text>
+
+  <!-- entry -->
+  <text x="40" y="372" font-size="18" font-weight="700" fill="#1A2240">申请岗位</text>
+  <line x1="40" y1="385" x2="120" y2="385" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- skip edge 待审核 -> 候选中 (不绑考试·人工通过) -->
+  <polyline points="245,320 245,270 1005,270 1005,320" fill="none" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="625" y="260" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">不绑考试 · 人工通过</text>
+
+  <!-- forward arrows (cobalt) -->
+  <line x1="370" y1="385" x2="500" y2="385" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="435" y="373" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">绑考试</text>
+  <line x1="750" y1="385" x2="880" y2="385" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="815" y="373" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">合格通过</text>
+  <line x1="1130" y1="385" x2="1260" y2="385" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1195" y="373" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">选中上项目</text>
+  <line x1="1510" y1="385" x2="1640" y2="385" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1575" y="373" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">推进</text>
+
+  <!-- down arrows to terminals (ink) -->
+  <!-- 待审核 -> 已拒绝 -->
+  <polyline points="245,450 245,560 400,560 400,650" fill="none" stroke="#1A2240" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="255" y="545" font-size="15" font-weight="700" fill="#1A2240">人工拒绝</text>
+  <!-- 考试中 -> 已拒绝 -->
+  <polyline points="625,450 625,600 460,600 460,650" fill="none" stroke="#1A2240" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="635" y="500" font-size="15" font-weight="700" fill="#1A2240">考试不合格</text>
+  <!-- 候选中 -> 已回池 -->
+  <polyline points="1005,450 1005,560 1150,560 1150,650" fill="none" stroke="#1A2240" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1015" y="545" font-size="15" font-weight="700" fill="#1A2240">回池</text>
+  <!-- 准备中 -> 已回池 -->
+  <polyline points="1385,450 1385,600 1230,600 1230,650" fill="none" stroke="#1A2240" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1375" y="500" font-size="15" font-weight="700" fill="#1A2240" text-anchor="end">撤销选中</text>
+  <!-- 在岗 -> 已退出 -->
+  <polyline points="1765,450 1765,650" fill="none" stroke="#1A2240" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1785" y="545" font-size="15" font-weight="700" fill="#1A2240">踢人 / 结项</text>
+
+  <!-- main path nodes -->
+  <!-- node1 待审核 -->
+  <rect x="120" y="320" width="250" height="130" fill="#FFFFFF" stroke="#1A2240" stroke-width="4"/>
+  <rect x="120" y="320" width="250" height="12" fill="#375DFE"/>
+  <text x="245" y="398" font-size="30" font-weight="700" fill="#1A2240" text-anchor="middle">待审核</text>
+  <text x="245" y="428" font-size="17" font-weight="700" fill="#1A2240" text-anchor="middle">Pending Review</text>
+  <!-- node2 考试中 -->
+  <rect x="500" y="320" width="250" height="130" fill="#FFFFFF" stroke="#1A2240" stroke-width="4"/>
+  <rect x="500" y="320" width="250" height="12" fill="#375DFE"/>
+  <text x="625" y="398" font-size="30" font-weight="700" fill="#1A2240" text-anchor="middle">考试中</text>
+  <text x="625" y="428" font-size="17" font-weight="700" fill="#1A2240" text-anchor="middle">In Exam</text>
+  <!-- node3 候选中 -->
+  <rect x="880" y="320" width="250" height="130" fill="#FFFFFF" stroke="#1A2240" stroke-width="4"/>
+  <rect x="880" y="320" width="250" height="12" fill="#375DFE"/>
+  <text x="1005" y="398" font-size="30" font-weight="700" fill="#1A2240" text-anchor="middle">候选中</text>
+  <text x="1005" y="428" font-size="17" font-weight="700" fill="#1A2240" text-anchor="middle">Pending Selection</text>
+  <!-- node4 准备中 -->
+  <rect x="1260" y="320" width="250" height="130" fill="#FFFFFF" stroke="#1A2240" stroke-width="4"/>
+  <rect x="1260" y="320" width="250" height="12" fill="#375DFE"/>
+  <text x="1385" y="398" font-size="30" font-weight="700" fill="#1A2240" text-anchor="middle">准备中</text>
+  <text x="1385" y="428" font-size="17" font-weight="700" fill="#1A2240" text-anchor="middle">Preparing</text>
+  <!-- node5 在岗 -->
+  <rect x="1640" y="320" width="250" height="130" fill="#FFFFFF" stroke="#1A2240" stroke-width="4"/>
+  <rect x="1640" y="320" width="250" height="12" fill="#375DFE"/>
+  <text x="1765" y="398" font-size="30" font-weight="700" fill="#1A2240" text-anchor="middle">在岗</text>
+  <text x="1765" y="428" font-size="17" font-weight="700" fill="#1A2240" text-anchor="middle">In Production</text>
+
+  <!-- terminal nodes (solid cobalt) -->
+  <!-- 已拒绝 -->
+  <rect x="310" y="650" width="240" height="120" fill="#375DFE" stroke="#1A2240" stroke-width="4"/>
+  <text x="430" y="702" font-size="34" font-weight="700" fill="#FDF0E0" text-anchor="middle">已拒绝</text>
+  <rect x="340" y="718" width="180" height="32" fill="#FFFFFF"/>
+  <text x="430" y="740" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">Rejected</text>
+  <!-- 已回池 -->
+  <rect x="1070" y="650" width="240" height="120" fill="#375DFE" stroke="#1A2240" stroke-width="4"/>
+  <text x="1190" y="702" font-size="34" font-weight="700" fill="#FDF0E0" text-anchor="middle">已回池</text>
+  <rect x="1100" y="718" width="180" height="32" fill="#FFFFFF"/>
+  <text x="1190" y="740" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">Returned to Pool</text>
+  <!-- 已退出 -->
+  <rect x="1645" y="650" width="240" height="120" fill="#375DFE" stroke="#1A2240" stroke-width="4"/>
+  <text x="1765" y="702" font-size="34" font-weight="700" fill="#FDF0E0" text-anchor="middle">已退出</text>
+  <rect x="1675" y="718" width="180" height="32" fill="#FFFFFF"/>
+  <text x="1765" y="740" font-size="16" font-weight="700" fill="#1A2240" text-anchor="middle">Exited</text>
+
+  <!-- legend -->
+  <line x1="60" y1="828" x2="120" y2="828" stroke="#375DFE" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="132" y="834" font-size="16" font-weight="700" fill="#1A2240">正向流转</text>
+  <line x1="300" y1="828" x2="360" y2="828" stroke="#1A2240" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="372" y="834" font-size="16" font-weight="700" fill="#1A2240">拒绝 / 回池 / 退出</text>
+</svg>

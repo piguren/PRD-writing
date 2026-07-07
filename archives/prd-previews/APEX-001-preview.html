@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX-001 结算单重构 · 可视化预览</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 1100px; margin: 0 auto; padding: 32px; color: #1a1a1a; line-height: 1.6; }
+  h1 { border-bottom: 2px solid #1677ff; padding-bottom: 8px; }
+  h2 { margin-top: 40px; color: #1677ff; }
+  .tag { display: inline-block; background: #fff3cd; color: #856404; padding: 2px 10px; border-radius: 12px; font-size: 13px; }
+  .layouts { display: flex; gap: 16px; flex-wrap: wrap; }
+  .layout { flex: 1; min-width: 300px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+  .layout h3 { margin: 0 0 8px; font-size: 15px; }
+  .layout .pros { font-size: 13px; color: #555; }
+  .layout svg { width: 100%; height: auto; }
+  .note { background: #f6f8fa; border-left: 3px solid #1677ff; padding: 10px 16px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>APEX-001 结算单中国场景重构 <span class="tag">🟡 draft</span></h1>
+<p class="note">本页由 Claude Code 生成于仓库内，浏览器打开即可看图。证明 harness 无需切到网页版即可渲染 SVG 线框图与 Mermaid 状态机。</p>
+
+<h2>① 详情页 3 个布局对比（idea-to-prd Step 5）</h2>
+<div class="layouts">
+
+  <div class="layout">
+    <h3>方案 A：单列直接编辑</h3>
+    <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="396" height="276" fill="none" stroke="#333"/>
+      <rect x="2" y="2" width="396" height="36" fill="#f0f0f0" stroke="#333"/>
+      <text x="14" y="25" font-size="13" fill="#333">202605-结算单　[提交]</text>
+      <rect x="14" y="50" width="120" height="24" fill="#fff" stroke="#1677ff"/>
+      <text x="22" y="67" font-size="11" fill="#1677ff">☑ 批量编辑</text>
+      <rect x="14" y="84" width="372" height="30" fill="#fff" stroke="#ccc"/>
+      <text x="22" y="103" font-size="11" fill="#333">张三　　　　　　¥ [____]</text>
+      <rect x="14" y="118" width="372" height="30" fill="#fff" stroke="#1677ff"/>
+      <text x="22" y="137" font-size="11" fill="#333">李四　　　　　　¥ [____]</text>
+      <rect x="14" y="152" width="372" height="30" fill="#fff" stroke="#ccc"/>
+      <text x="22" y="171" font-size="11" fill="#333">王五　　　　　　¥ [____]</text>
+      <text x="14" y="210" font-size="10" fill="#999">金额列即输入框，逐行直接填</text>
+    </svg>
+    <p class="pros"><b>优点：</b>最快上手，符合"直填一个金额"<br><b>缺点：</b>人多时滚动长</p>
+  </div>
+
+  <div class="layout">
+    <h3>方案 B：主从分屏</h3>
+    <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="396" height="276" fill="none" stroke="#333"/>
+      <rect x="2" y="2" width="396" height="36" fill="#f0f0f0" stroke="#333"/>
+      <text x="14" y="25" font-size="13" fill="#333">202605-结算单</text>
+      <rect x="14" y="50" width="180" height="216" fill="#fff" stroke="#ccc"/>
+      <text x="22" y="70" font-size="10" fill="#999">左：标注员列表</text>
+      <rect x="22" y="80" width="164" height="22" fill="#e8f0fe" stroke="#1677ff"/>
+      <text x="28" y="95" font-size="10" fill="#333">张三　¥120</text>
+      <rect x="206" y="50" width="180" height="216" fill="#fff" stroke="#1677ff"/>
+      <text x="214" y="70" font-size="10" fill="#1677ff">右：批量操作区</text>
+      <rect x="214" y="84" width="160" height="26" fill="#fff" stroke="#ccc"/>
+      <text x="220" y="101" font-size="10" fill="#333">统一金额 ¥[___]</text>
+    </svg>
+    <p class="pros"><b>优点：</b>批量操作集中<br><b>缺点：</b>对"逐人填不同额"反而绕</p>
+  </div>
+
+  <div class="layout">
+    <h3>方案 C：汇总卡 + 表格</h3>
+    <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="396" height="276" fill="none" stroke="#333"/>
+      <rect x="14" y="14" width="120" height="50" fill="#e8f0fe" stroke="#1677ff"/>
+      <text x="22" y="34" font-size="10" fill="#1677ff">合计 ¥3,600</text>
+      <text x="22" y="52" font-size="10" fill="#666">30 人</text>
+      <rect x="146" y="14" width="120" height="50" fill="#f0f0f0" stroke="#ccc"/>
+      <text x="154" y="40" font-size="10" fill="#666">已填 28/30</text>
+      <rect x="14" y="78" width="372" height="28" fill="#fff" stroke="#ccc"/>
+      <text x="22" y="96" font-size="11" fill="#333">张三　　　　　　¥ [____]</text>
+      <rect x="14" y="110" width="372" height="28" fill="#fff" stroke="#ccc"/>
+      <text x="22" y="128" font-size="11" fill="#333">李四　　　　　　¥ [____]</text>
+    </svg>
+    <p class="pros"><b>优点：</b>提交前一眼看总额/进度<br><b>缺点：</b>顶部占垂直空间</p>
+  </div>
+
+</div>
+
+<h2>② 结算单状态机（原 PRD 缺失，harness 补出）</h2>
+<p class="note">这正是端到端验证里发现的最大缺口：原 PRD 只提"未提交/已驳回"，从未定义完整流转。</p>
+<pre class="mermaid">
+stateDiagram-v2
+    [*] --> 未提交: 项目经理创建
+    未提交 --> 已提交: 提交结算
+    已提交 --> 已通过: 财务审核通过
+    已提交 --> 已驳回: 财务驳回
+    已驳回 --> 未提交: 项目经理修改后重提
+    已通过 --> [*]: 打款完成
+    note right of 未提交
+      仅此状态金额可编辑
+    end note
+</pre>
+
+<h2>③ 跨角色泳道图（项目经理 × 财务）</h2>
+<pre class="mermaid">
+sequenceDiagram
+    participant PM as 项目经理 (admin)
+    participant SYS as 系统
+    participant FIN as 财务
+    PM->>SYS: 创建结算单、逐人/批量填金额
+    PM->>SYS: 保存草稿
+    PM->>FIN: 提交结算
+    FIN->>FIN: 复核金额 + 创建人
+    alt 金额无误
+        FIN->>SYS: 审核通过 → 打款
+    else 有问题
+        FIN->>PM: 驳回（附原因）
+        PM->>SYS: 修改后重新提交
+    end
+</pre>
+
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+</body>
+</html>

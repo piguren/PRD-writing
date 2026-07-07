@@ -1,0 +1,13 @@
+# 只忽略明显不该进的:本地系统文件、依赖构建产物、本地个人配置
+.DS_Store
+**/.DS_Store
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.log
+__pycache__/
+**/__pycache__/
+*.pyc
+.claude/settings.local.json
+**/.claude/settings.local.json

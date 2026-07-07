@@ -1,0 +1,5 @@
+# 评审工作目录（包含实际 PRD 内容和结果，不入库）
+review-*/
+
+# macOS
+.DS_Store
